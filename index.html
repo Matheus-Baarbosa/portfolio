@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matheus Barbosa | Agentes de IA e OSINT</title>
+  <meta name="description" content="Portfólio de Matheus Barbosa: agentes de IA e investigação de fraudes com OSINT.">
+  <meta name="theme-color" content="#070708">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Matheus Barbosa">
+  <meta property="og:description" content="Agentes de IA e investigação de fraudes com OSINT.">
+  <meta property="og:url" content="https://portfolio-matheus-barbosa.netlify.app/">
+  <link rel="icon" href="favicon/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="favicon/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon/apple-touch-icon.png?v=2">
+  <link rel="preload" href="fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin media="(prefers-reduced-motion: no-preference)">
+  <script>
+    // Decide antes da primeira pintura se a intro aparece: toca a cada
+    // carregamento, menos para quem prefere menos movimento.
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var raiz = document.documentElement;
+      raiz.classList.add('com-intro');
+      // Garantia só para o caso de o script.js não carregar. Quando ele carrega,
+      // assume o controle e usa um limite calculado pelos tempos definidos lá.
+      window.introLimite = setTimeout(function () { raiz.classList.remove('com-intro'); }, 6000);
+    })();
+  </script>
+  <!-- Com JavaScript, o nome vira painel de LED. Se o visual.js falhar, volta o texto comum. -->
+  <script>document.documentElement.classList.add('com-led');</script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/lobo.js" defer></script>
+  <script src="js/visual.js" defer onerror="document.documentElement.classList.remove('com-led')"></script>
+</head>
+<body>
+
+  <button class="intro" id="intro" type="button" aria-label="Pular introdução" onclick="if (!window.introAtiva) document.documentElement.classList.remove('com-intro')">
+    <span class="intro-texto" id="intro-texto" aria-hidden="true"></span>
+    <canvas class="intro-cena" id="intro-cena" aria-hidden="true"></canvas>
+    <canvas class="intro-cena" id="intro-glitch" aria-hidden="true"></canvas>
+    <canvas class="intro-ruido" id="intro-ruido" aria-hidden="true"></canvas>
+    <span class="intro-pular" aria-hidden="true">toque para pular</span>
+  </button>
+
+  <div class="fundo" id="fundo" aria-hidden="true"><div class="brilho" id="brilho"></div></div>
+
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <a class="marca" href="#conteudo">Matheus Barbosa</a>
+    <nav aria-label="Seções">
+      <a href="#experiencia">experiência</a>
+      <a href="#projetos">projetos</a>
+      <a href="#sobre">sobre</a>
+      <a href="#contato">contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <section class="capa" aria-labelledby="nome">
+      <div class="capa-texto">
+        <div class="lobo-atras" id="lobo-atras" aria-hidden="true"><canvas></canvas><canvas class="olhos"></canvas></div>
+        <h1 id="nome"><span class="nome-texto">Matheus Barbosa</span><canvas class="painel" id="painel" aria-hidden="true"></canvas></h1>
+        <p class="foco">Agentes de IA e investigação de fraudes com OSINT.</p>
+        <p>Sou aprendiz no time de Fraudes &amp; Risk do iFood, em São Paulo, e sou formado em Inteligência Artificial pela FIAP.</p>
+        <p class="acoes">
+          <a class="botao" href="#contato">Falar comigo</a>
+          <a href="#projetos">Ver projetos</a>
+        </p>
+      </div>
+
+      <aside class="investigador" aria-labelledby="t-inv">
+        <h2 id="t-inv">Ficha do investigador</h2>
+        <div class="camera" id="camera">
+          <!-- O plano tem a proporção da foto; o alvo é posicionado em % dele -->
+          <div class="plano">
+            <div class="cores">
+              <img src="img/foto-notebook.jpg" alt="Matheus Barbosa trabalhando em um notebook" width="980" height="1066">
+              <canvas id="foto-faixas" aria-hidden="true"></canvas>
+            </div>
+            <canvas class="franjas" id="foto-franjas" aria-hidden="true"></canvas>
+            <div class="alvo" aria-hidden="true"><span>alvo: matheus_barbosa</span></div>
+          </div>
+          <div class="varredura" aria-hidden="true"></div>
+          <div class="visor" aria-hidden="true"><span class="rec">REC</span></div>
+        </div>
+        <ul class="etiquetas" aria-label="Skills">
+          <li class="destaque">OSINT</li>
+          <li class="destaque">Agentes de IA</li>
+          <li>Python</li>
+          <li>SQL</li>
+          <li>Power BI</li>
+          <li>Pandas</li>
+          <li>TensorFlow</li>
+          <li>AWS</li>
+        </ul>
+        <dl class="dados" id="ficha">
+          <div><dt>Formação</dt><dd>Tecnólogo em Inteligência Artificial, FIAP,<br>concluído em dez/2026</dd></div>
+          <div><dt>Trabalho</dt><dd>iFood, Fraudes &amp; Risk</dd></div>
+          <div><dt>Local</dt><dd>São Paulo, híbrido</dd></div>
+          <div><dt>Inglês</dt><dd>Intermediário (B1)</dd></div>
+        </dl>
+      </aside>
+
+    </section>
+
+    <div class="divisa" data-divisa="pelos" aria-hidden="true"></div>
+
+    <!-- Mural: o fio liga as fichas na ordem em que aparecem aqui -->
+    <div class="mural" id="mural">
+      <svg class="fio fio-atras" id="fio-atras" aria-hidden="true"></svg>
+      <svg class="fio fio-frente" id="fio-frente" aria-hidden="true"></svg>
+
+      <section id="experiencia" aria-labelledby="t-exp">
+        <h2 id="t-exp">Experiência</h2>
+        <article class="caso" data-caso>
+          <h3><button class="abrir" type="button" aria-haspopup="dialog">iFood</button></h3>
+          <p class="cargo">Aprendiz, Fraudes &amp; Risk</p>
+          <p class="data">mar/2026 até o momento</p>
+          <p>OSINT e agentes de IA no time de Fraudes &amp; Risk.</p>
+          <p class="dica" aria-hidden="true">abrir arquivo</p>
+          <div class="detalhes">
+            <dl class="dados">
+              <div><dt>Função</dt><dd>Aprendiz, Fraudes &amp; Risk</dd></div>
+              <div><dt>Período</dt><dd>mar/2026 até o momento</dd></div>
+              <div><dt>Local</dt><dd>São Paulo, híbrido</dd></div>
+              <div><dt>O que faço</dt><dd>Analiso diariamente casos de fraude ligados a entregadores usando OSINT e desenvolvo agentes de IA.</dd></div>
+            </dl>
+            <p class="sigilo"><span class="tarja" aria-hidden="true"></span><span class="tarja" aria-hidden="true"></span><span class="tarja" aria-hidden="true"></span>Detalhes do trabalho são confidenciais e ficam fora deste site.</p>
+          </div>
+        </article>
+        <article class="caso" data-caso>
+          <h3><button class="abrir" type="button" aria-haspopup="dialog">Cremesp</button></h3>
+          <p class="cargo">Aprendiz</p>
+          <p class="data">2023 a 2024</p>
+          <p class="dica" aria-hidden="true">abrir arquivo</p>
+          <div class="detalhes">
+            <dl class="dados">
+              <div><dt>Função</dt><dd>Aprendiz</dd></div>
+              <div><dt>Período</dt><dd>2023 a 2024</dd></div>
+              <div><dt>Ferramenta</dt><dd>Excel</dd></div>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <div class="divisa" data-divisa="garras" aria-hidden="true"></div>
+
+      <section id="projetos" aria-labelledby="t-proj">
+        <div class="titulo-projetos">
+          <h2 id="t-proj">Evidências</h2>
+          <p class="apoio">Projetos de agentes de IA e automação.</p>
+        </div>
+        <!--
+          MODELO DE FICHA. Copie, preencha e apague o bloco "em-revisao" abaixo.
+          O número do caso, o fio e o console se ajustam sozinhos.
+          O que está em "detalhes" só aparece no arquivo do caso.
+
+          <article class="caso" data-caso data-projeto>
+            <h3><button class="abrir" type="button" aria-haspopup="dialog">Nome do projeto</button></h3>
+            <p>Resumo em uma frase.</p>
+            <p class="stack">Ferramentas usadas</p>
+            <p class="dica" aria-hidden="true">abrir arquivo</p>
+            <div class="detalhes">
+              <dl class="dados">
+                <div><dt>Problema</dt><dd>Qual problema resolve.</dd></div>
+                <div><dt>O que o agente faz</dt><dd>...</dd></div>
+              </dl>
+              <p><a class="botao" href="https://...">Ver projeto</a></p>
+            </div>
+          </article>
+        -->
+        <div class="em-revisao">
+          <p class="carimbo">Em revisão</p>
+          <p>Os projetos desta seção ainda estão sendo revisados e entram aqui em breve.</p>
+        </div>
+
+        <h3 class="arquivo-titulo">Arquivo: machine learning</h3>
+        <div class="arquivo">
+        <article class="caso" data-caso data-projeto>
+          <h4><button class="abrir" type="button" aria-haspopup="dialog">Previsão de aluguel de imóveis</button></h4>
+          <p>Modelo que prevê o preço de aluguel a partir das características do imóvel.</p>
+          <p class="stack">Python, KNN</p>
+          <p class="dica" aria-hidden="true">abrir arquivo</p>
+          <div class="detalhes">
+            <dl class="dados">
+              <div><dt>Problema</dt><dd>Prever o valor total do aluguel de um imóvel a partir das suas características.</dd></div>
+              <div><dt>Dados</dt><dd>10.685 imóveis</dd></div>
+              <div><dt>Método</dt><dd>KNN comparado com regressão linear, em três combinações de variáveis. O K foi escolhido com validação cruzada.</dd></div>
+              <div><dt>Resultado</dt><dd>O melhor modelo usa área, mobília e número de quartos: R² de 0,59, contra 0,55 da regressão linear.</dd></div>
+              <div><dt>Ferramentas</dt><dd>Python, Pandas, Scikit-learn</dd></div>
+            </dl>
+            <p><a class="botao" href="https://github.com/Matheus-Baarbosa/previsao_aluguel" aria-label="Ver código de Previsão de aluguel de imóveis">Ver código no GitHub</a></p>
+          </div>
+        </article>
+        <article class="caso" data-caso data-projeto>
+          <h4><button class="abrir" type="button" aria-haspopup="dialog">Classificação de imagens: Homer e Bart</button></h4>
+          <p>Rede neural que diferencia imagens dos dois personagens.</p>
+          <p class="stack">TensorFlow, Keras</p>
+          <p class="dica" aria-hidden="true">abrir arquivo</p>
+          <div class="detalhes">
+            <dl class="dados">
+              <div><dt>Problema</dt><dd>Dizer se uma imagem é do Homer ou do Bart.</dd></div>
+              <div><dt>Dados</dt><dd>196 imagens de treino e 73 de teste, em 64 x 64 pixels</dd></div>
+              <div><dt>Método</dt><dd>Rede neural convolucional, com dropout para reduzir o overfitting.</dd></div>
+              <div><dt>Resultado</dt><dd>Acurácia de 84,93% no conjunto de teste.</dd></div>
+              <div><dt>Ferramentas</dt><dd>Python, TensorFlow, Keras</dd></div>
+            </dl>
+            <p><a class="botao" href="https://github.com/Matheus-Baarbosa/classificacao-imagens-homer-bart" aria-label="Ver código de Classificação de imagens: Homer e Bart">Ver código no GitHub</a></p>
+          </div>
+        </article>
+        <article class="caso" data-caso data-projeto>
+          <h4><button class="abrir" type="button" aria-haspopup="dialog">Previsão de preço de veículos</button></h4>
+          <p>Regressão que estima o preço de carros usados.</p>
+          <p class="stack">Random Forest, XGBoost</p>
+          <p class="dica" aria-hidden="true">abrir arquivo</p>
+          <div class="detalhes">
+            <dl class="dados">
+              <div><dt>Problema</dt><dd>Estimar o preço de carros usados a partir das suas características.</dd></div>
+              <div><dt>Método</dt><dd>Pré-processamento dos dados e regressão com Random Forest e XGBoost.</dd></div>
+              <div><dt>Código</dt><dd>Não está público.</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="caso" data-caso data-projeto>
+          <h4><button class="abrir" type="button" aria-haspopup="dialog">Agrupamento com K-Means</button></h4>
+          <p>Segmentação de dados de altura, peso e gênero para encontrar padrões.</p>
+          <p class="stack">Python, K-Means</p>
+          <p class="dica" aria-hidden="true">abrir arquivo</p>
+          <div class="detalhes">
+            <dl class="dados">
+              <div><dt>Problema</dt><dd>Descobrir se altura, peso e gênero formam grupos naturais.</dd></div>
+              <div><dt>Dados</dt><dd>8.555 registros</dd></div>
+              <div><dt>Método</dt><dd>K-Means, com o número de grupos escolhido pelo método do cotovelo e pelo silhouette score. PCA para visualizar em 2D.</dd></div>
+              <div><dt>Resultado</dt><dd>Dois grupos, comparados com o gênero real em uma matriz de confusão.</dd></div>
+              <div><dt>Ferramentas</dt><dd>Python, Pandas, Scikit-learn</dd></div>
+            </dl>
+            <p><a class="botao" href="https://github.com/Matheus-Baarbosa/machine-learning-kmeans" aria-label="Ver código de Agrupamento com K-Means">Ver código no GitHub</a></p>
+          </div>
+        </article>
+        </div>
+      </section>
+    </div>
+
+    <section id="sobre" class="faixa" aria-labelledby="t-sobre">
+      <canvas class="borda" data-borda="sangue" aria-hidden="true"></canvas>
+      <div class="faixa-miolo">
+        <div class="faixa-conteudo">
+          <h2 id="t-sobre"><span class="nome-texto">Sobre</span><canvas class="painel" id="letreiro-sobre" aria-hidden="true"></canvas></h2>
+          <div class="cartoes">
+            <div class="cartao">
+              <h3>Quem sou</h3>
+              <p id="quem-sou">Comecei com dados e machine learning. Hoje meu foco são agentes de IA e investigação de fraudes com OSINT, e no iFood trabalho com as duas coisas.</p>
+            </div>
+            <div class="cartao">
+              <h3>Foco</h3>
+              <div class="cartao-foco" id="foco">
+                <p>OSINT: analiso diariamente casos de fraude ligados a entregadores, cruzando informações de fontes abertas.</p>
+                <p>Agentes de IA: desenvolvo agentes que apoiam o trabalho de investigação e automatizam tarefas repetitivas.</p>
+              </div>
+            </div>
+            <div class="cartao">
+              <h3>Ferramentas</h3>
+              <dl class="skills" id="ferramentas">
+                <div><dt>Dados</dt><dd>Python, SQL, Pandas, NumPy, Power BI, visualização de dados, análise estatística, séries temporais</dd></div>
+                <div><dt>Machine learning</dt><dd>Scikit-learn, TensorFlow, deep learning</dd></div>
+                <div><dt>Trabalho</dt><dd>AWS, Git e GitHub, Scrum</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+      <canvas class="borda" data-borda="pelos" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="contato" aria-labelledby="t-cont">
+      <h2 id="t-cont">Contato</h2>
+      <div class="contato">
+      <ul class="contatos">
+        <li><a data-contato href="https://wa.me/5511974576226">WhatsApp</a></li>
+        <li><a data-contato href="https://www.linkedin.com/in/matheus-barbosa-silva-">LinkedIn</a></li>
+        <li><a data-contato href="https://github.com/Matheus-Baarbosa">GitHub</a></li>
+        <li><a data-contato href="https://www.instagram.com/mmatheus.barbosa/">Instagram</a></li>
+      </ul>
+
+      <div class="console" id="console" role="group" aria-labelledby="console-titulo" hidden>
+        <h3 id="console-titulo">console</h3>
+        <div class="console-saida" id="console-saida" role="log" tabindex="0" aria-label="Saída do console"></div>
+        <form id="console-form">
+          <label for="console-entrada"><span id="console-prompt" aria-hidden="true">~$</span><span class="so-leitor"> comando</span></label>
+          <input id="console-entrada" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" enterkeyhint="send" placeholder="help">
+        </form>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="pasta" id="pasta" aria-labelledby="pasta-titulo">
+    <p class="aba" id="pasta-aba"></p>
+    <div class="pasta-folha">
+      <button class="fechar" id="pasta-fechar" type="button">Fechar</button>
+      <h2 id="pasta-titulo" tabindex="-1"></h2>
+      <div id="pasta-corpo"></div>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <p>© 2026 Matheus Barbosa</p>
+  </footer>
+
+</body>
+</html>
