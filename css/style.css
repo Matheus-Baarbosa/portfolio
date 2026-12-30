@@ -238,7 +238,7 @@ main > .faixa { --faixa: #8e1220; padding: 0; }
 .intro-cena { animation: tremular 1.9s ease-in-out infinite; }
 #intro-glitch { mix-blend-mode: screen; }
 .intro-ruido { z-index: 1; image-rendering: pixelated; }
-.intro-pular { position: absolute; top: 24px; right: var(--margem); z-index: 3; padding: 10px 16px; background: var(--tubo); border: 1px solid; font-size: .875rem; text-shadow: 0 0 8px rgb(124 255 155 / .5); }
+.intro-pular { position: absolute; top: 24px; right: var(--margem); z-index: 3; padding: 12px 20px; background: var(--fosforo); color: var(--tubo); font-size: 1rem; font-weight: 700; box-shadow: 0 0 0 4px var(--tubo), 0 0 24px 4px rgb(124 255 155 / .45); }
 /* Variação máxima de 5% no brilho das letras: percebe-se, mas não pisca */
 @keyframes tremular { 0%, 100% { opacity: 1; } 22% { opacity: .96; } 38% { opacity: .99; } 61% { opacity: .95; } 80% { opacity: .985; } }
 

@@ -1,8 +1,9 @@
 /* ===== TEMPOS DA INTRO (em milissegundos) ===== */
-const TEMPO_POR_LETRA = 20;       // média por tecla, em todas as linhas
+const TEMPO_POR_LETRA = 20;       // média por tecla, só nos comandos (linhas com $)
 const VARIACAO_TECLA = 0.45;      // 0 = ritmo de máquina; 0.45 = cada tecla varia até 45%
-const PAUSA_ENTRE_LINHAS = 120;   // entre o fim de uma linha e o começo da outra
-const PAUSA_FINAL = 1211;         // parado na última linha; mantém o travamento em 2,2 s mesmo com a digitação rápida
+const PAUSA_ENTRE_LINHAS = 100;   // as respostas aparecem inteiras, uma a cada 100 ms
+const PAUSA_COMANDO = 400;        // depois de digitar um comando, antes da primeira resposta
+const PAUSA_FINAL = 2200;         // duração do travamento: da última linha até o lobo
 const TEMPO_LOBO = 5500;          // previsão; quando o lobo começa, vale o DURACAO de lobo.js
 const INICIO_BOTE = 4000;         // o glitch vermelho só fica forte a partir daqui (T.bote em lobo.js)
 const TEMPO_ESTABILIZAR = 400;    // o site entra com glitch e se acerta neste tempo
@@ -16,7 +17,7 @@ const FOLGA_SEGURANCA = 3000;     // o limite de segurança é a intro inteira +
   const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- Intro ---------- */
-  // Todas as linhas são digitadas letra por letra, com carimbo e prompt.
+  // Só os comandos (linhas com $) são digitados; as respostas aparecem de uma vez.
   // Tudo é ficção com valores fixos: nada vem do visitante.
   const TEXTOS = [
     '[    0.000000] MatheusOS boot sequence initiated',
@@ -55,11 +56,12 @@ const FOLGA_SEGURANCA = 3000;     // o limite de segurança é a intro inteira +
     const inicio = relogio;
     if (texto.startsWith('intruder@')) doInvasor = true;
     if (texto.startsWith('matheus@')) doInvasor = false;
+    const comando = texto.includes('$ ');
     const teclas = [...texto].map((_, n) => {
-      relogio += TEMPO_POR_LETRA * (1 + (acaso(n + 1, l + 5) * 2 - 1) * VARIACAO_TECLA);
+      if (comando) relogio += TEMPO_POR_LETRA * (1 + (acaso(n + 1, l + 5) * 2 - 1) * VARIACAO_TECLA);
       return relogio;
     });
-    relogio += PAUSA_ENTRE_LINHAS;
+    relogio += comando ? PAUSA_COMANDO : PAUSA_ENTRE_LINHAS;
     return { texto, inicio, teclas, invasor: doInvasor };
   });
   const CENA = relogio - PAUSA_ENTRE_LINHAS + PAUSA_FINAL;
@@ -317,6 +319,8 @@ const FOLGA_SEGURANCA = 3000;     // o limite de segurança é a intro inteira +
     function encerrar() {
       if (acabou) return;
       acabou = true;
+      // Vista ou pulada: recarregar nesta sessão vai direto para o site (ver index.html)
+      try { sessionStorage.setItem('intro-vista', '1'); } catch { /* sem armazenamento, ela toca sempre */ }
       clearTimeout(limite);
       if (lobo) lobo.parar();
       document.removeEventListener('keydown', encerrar);
@@ -620,6 +624,7 @@ const FOLGA_SEGURANCA = 3000;     // o limite de segurança é a intro inteira +
     ['linkedin', 'link do LinkedIn'],
     ['instagram', 'link do Instagram'],
     ['contato', 'onde me encontrar'],
+    ['intro', 'toca a abertura de novo'],
   ];
 
   const comandos = new Map(Object.entries({
@@ -664,6 +669,14 @@ const FOLGA_SEGURANCA = 3000;     // o limite de segurança é a intro inteira +
     linkedin: abrirContato('linkedin'),
     instagram: abrirContato('instagram'),
     contato: lerContatos,
+    intro() {
+      if (menosMovimento.matches) {
+        escrever('A abertura fica desligada porque seu sistema pede menos movimento.');
+        return;
+      }
+      try { sessionStorage.removeItem('intro-vista'); } catch { /* sem armazenamento, ela toca sempre */ }
+      location.reload();
+    },
     // Escondidos: não entram no help nem no Tab
     sudo() { escrever(`${USUARIO} não está no arquivo sudoers. Este incidente será reportado.`); },
     nmap() {

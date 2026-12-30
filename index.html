@@ -17,10 +17,11 @@
   <link rel="preload" href="fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin media="(prefers-reduced-motion: no-preference)">
   <script>
-    // Decide antes da primeira pintura se a intro aparece: toca a cada
-    // carregamento, menos para quem prefere menos movimento.
+    // Decide antes da primeira pintura se a intro aparece: uma vez por sessão,
+    // e nunca para quem prefere menos movimento. O comando "intro" toca de novo.
     (function () {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try { if (sessionStorage.getItem('intro-vista')) return; } catch (e) { /* sem armazenamento, ela toca sempre */ }
       var raiz = document.documentElement;
       raiz.classList.add('com-intro');
       // Garantia só para o caso de o script.js não carregar. Quando ele carrega,
