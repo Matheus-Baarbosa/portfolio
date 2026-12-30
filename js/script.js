@@ -394,7 +394,7 @@ const FOLGA_SEGURANCA = 3000;     // o limite de segurança é a intro inteira +
     // offset* ignora a rotação das fichas, que giram em torno do próprio alfinete
     const fileiras = [];
     let direita = Infinity;
-    mural.querySelectorAll('.caso, .em-revisao').forEach((el) => {
+    mural.querySelectorAll('.caso, .em-revisao:not([hidden])').forEach((el) => {
       if (el.offsetLeft < direita) fileiras.push([]);
       direita = el.offsetLeft + el.offsetWidth;
       fileiras[fileiras.length - 1].push({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop });
@@ -564,7 +564,7 @@ const FOLGA_SEGURANCA = 3000;     // o limite de segurança é a intro inteira +
   const projetos = [...document.querySelectorAll('[data-projeto]')];
   const nomeDoArquivo = (caso) => `${simples(limpo(caso.querySelector('.abrir'))).replace(/[^a-z0-9]+/g, '-')}.txt`;
   const pastaProjetos = new Map(projetos.map((caso) => [nomeDoArquivo(caso), () => lerCaso(caso)]));
-  const emRevisao = document.querySelector('.em-revisao');
+  const emRevisao = document.querySelector('.em-revisao:not([hidden])');
   if (emRevisao) pastaProjetos.set('agentes-em-revisao.txt', () => escrever(limpo(emRevisao.lastElementChild)));
   const lerSobre = () => {
     escrever(limpo($('quem-sou')));
